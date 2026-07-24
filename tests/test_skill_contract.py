@@ -1,0 +1,57 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+def test_skill_contains_candidate_safety_and_submission_gates() -> None:
+    skill = " ".join(
+        Path("skills/apply-to-egai/SKILL.md").read_text(encoding="utf-8").lower().split()
+    )
+    profile = (
+        Path("skills/apply-to-egai/references/profile-review.md")
+        .read_text(encoding="utf-8")
+        .lower()
+    )
+
+    assert "only after they agree" in skill
+    assert "do not search for other profiles" in skill
+    assert "candidate with no public work" in skill
+    assert "power purchase agreement" in skill
+    assert "neither choice has a scoring advantage" in skill
+    assert "do not call the submit endpoint until the candidate says yes" in skill
+    assert "real attempt numbers" in skill
+    assert "protected" in profile
+    assert "follower counts" in profile
+    assert "kubernetes" in profile
+
+
+def test_plugin_uses_the_single_root_skill_source() -> None:
+    plugin_skill = Path("plugins/apply-to-egai/skills/apply-to-egai")
+    assert plugin_skill.is_symlink()
+    assert plugin_skill.resolve() == Path("skills/apply-to-egai").resolve()
+
+
+def test_plugin_and_marketplace_metadata_agree() -> None:
+    plugin = json.loads(
+        Path("plugins/apply-to-egai/.codex-plugin/plugin.json").read_text(encoding="utf-8")
+    )
+    codex_marketplace = json.loads(
+        Path(".agents/plugins/marketplace.json").read_text(encoding="utf-8")
+    )
+    claude_marketplace = json.loads(
+        Path(".claude-plugin/marketplace.json").read_text(encoding="utf-8")
+    )
+
+    assert plugin["name"] == "apply-to-egai"
+    assert plugin["version"] == "0.1.0"
+    assert plugin["skills"] == "./skills/"
+    assert plugin["homepage"] == "https://github.com/energygroupai/apply-to-egai"
+    assert plugin["repository"] == "https://github.com/energygroupai/apply-to-egai"
+    assert plugin["interface"]["privacyPolicyURL"].startswith(
+        "https://github.com/energygroupai/apply-to-egai/"
+    )
+    assert codex_marketplace["name"] == "egai-people"
+    assert codex_marketplace["plugins"][0]["name"] == plugin["name"]
+    assert claude_marketplace["name"] == "egai-people"
+    assert claude_marketplace["plugins"][0]["name"] == plugin["name"]

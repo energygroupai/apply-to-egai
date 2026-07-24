@@ -1,0 +1,14 @@
+{
+  "name": "egai-people",
+  "description": "Application challenges and candidate workflows for Energy Group AI.",
+  "owner": {
+    "name": "Energy Group AI"
+  },
+  "plugins": [
+    {
+      "name": "apply-to-egai",
+      "source": "./plugins/apply-to-egai",
+      "description": "Apply to the EGAI Clarity team through Watt the Farm."
+    }
+  ]
+}

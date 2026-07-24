@@ -1,0 +1,28 @@
+{
+  "name": "apply-to-egai",
+  "version": "0.1.0",
+  "description": "A conversational application and energy-allocation challenge for the EGAI Clarity team.",
+  "author": {
+    "name": "Energy Group AI",
+    "url": "https://engp.co.za"
+  },
+  "homepage": "https://github.com/energygroupai/apply-to-egai",
+  "repository": "https://github.com/energygroupai/apply-to-egai",
+  "license": "MIT",
+  "keywords": ["hiring", "energy", "agents", "clarity"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Apply to EGAI",
+    "shortDescription": "Apply to the Clarity team with Watt the Farm.",
+    "longDescription": "A conversational EGAI application that introduces the Watt the Farm energy-allocation game, supports iterative agent-led problem solving, and submits an evidence-backed assessment.",
+    "developerName": "Energy Group AI",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://engp.co.za",
+    "privacyPolicyURL": "https://github.com/energygroupai/apply-to-egai/blob/main/skills/apply-to-egai/references/privacy-and-support.md",
+    "defaultPrompt": [
+      "Help me apply to the EGAI Clarity team.",
+      "Start the Watt the Farm challenge."
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Karoo Kestrel Solar": {
+    "Jozi Jungle": 90,
+    "Paarl Produce": 0,
+    "Karoo Cultures": 5,
+    "Bay Leaf": 5
+  },
+  "Coastal Gust Wind": {
+    "Jozi Jungle": 0,
+    "Paarl Produce": 85,
+    "Karoo Cultures": 10,
+    "Bay Leaf": 5
+  }
+}

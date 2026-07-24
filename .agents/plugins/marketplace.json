@@ -1,0 +1,20 @@
+{
+  "name": "egai-people",
+  "interface": {
+    "displayName": "EGAI People"
+  },
+  "plugins": [
+    {
+      "name": "apply-to-egai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/apply-to-egai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

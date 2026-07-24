@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apply to EGAI"
+  short_description: "Guide an EGAI Clarity application"
+  default_prompt: "Use $apply-to-egai to help me apply to the EGAI Clarity team."

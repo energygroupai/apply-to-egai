@@ -1,0 +1,9 @@
+{
+  "name": "apply-to-egai",
+  "version": "0.1.0",
+  "description": "A conversational application and energy-allocation challenge for the EGAI Clarity team.",
+  "author": {
+    "name": "Energy Group AI"
+  },
+  "license": "MIT"
+}
