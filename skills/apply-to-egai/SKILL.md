@@ -103,8 +103,8 @@ limit, and every explicit constraint.
 Offer either:
 
 1. help creating a minimal client or using the bundled `wattfarm` CLI; or
-2. work directly from `docs/openapi/watt-the-farm-openapi.json` or the service's
-   `/openapi.json`.
+2. work directly from the bundled
+   `docs/openapi/watt-the-farm-openapi.json` contract.
 
 State that neither choice has a scoring advantage. The bundled CLI validates files and
 sends requests; it deliberately contains no optimiser, search, ranking, or allocation
