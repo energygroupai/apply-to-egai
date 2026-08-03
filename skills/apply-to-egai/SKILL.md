@@ -74,11 +74,12 @@ python scripts/wattfarm.py challenge create candidate.json
 The service resumes an existing unsubmitted challenge for the same verified email.
 Save the returned challenge ID in `WATTFARM_CHALLENGE_ID`; do not invent an ID.
 
-## Introduce Watt the Farm
+## Introduce Much Ado About Megawatts
 
 Introduce Jax Mokoena, founder of LekkerLeaf Hydroponics: industrial agripreneur,
 amateur ceramicist, single-origin rooibos enthusiast, and sworn enemy of avoidable
-Eskom bills.
+electricity costs. Explain that **Much Ado About Megawatts** is this instalment of the
+**Watt the Farm?** challenge series.
 
 Before asking for an allocation, explain:
 
@@ -86,7 +87,8 @@ Before asking for an allocation, explain:
 > generator such as a wind or solar farm.
 >
 > Jax does not own Karoo Kestrel Solar or Coastal Gust Wind. LekkerLeaf buys their
-> output. Eskom supplies the farms whenever renewable energy is insufficient.
+> output. The electricity grid supplies the farms whenever allocated renewable energy
+> is insufficient.
 >
 > For energy-credit and billing purposes, Jax decides what percentage of each PPA's
 > output is allocated to each farm. Each PPA must add to 100%. Allocation matters

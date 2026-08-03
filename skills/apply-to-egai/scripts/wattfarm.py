@@ -272,11 +272,11 @@ def _format_human(args: argparse.Namespace, body: dict[str, Any]) -> str:
         return "\n".join(
             [
                 (
-                    f"ENERGY INDEPENDENCE SCORE: {body['score']} "
+                    f"RENEWABLE ALLOCATION SCORE: {body['score']} "
                     f"(target {body['completion_threshold']})"
                 ),
                 f"Change from previous: {body['delta_from_previous']:+d}",
-                f"Eskom supplied: {metrics['eskom_supplied_mwh']:.2f} MWh",
+                f"Grid supplied: {metrics['grid_supplied_mwh']:.2f} MWh",
                 f"Renewable credited: {metrics['credited_renewable_mwh']:.2f} MWh",
                 f"Oversupply: {metrics['oversupply_mwh']:.2f} MWh",
                 f"Weather resilience: {body['robustness_status'].replace('_', ' ')}",

@@ -33,7 +33,7 @@ none. Never cite an invalid request as a scored attempt.
   "final_attempt_number": 4,
   "reflection": {
     "approach": "I inspected hourly load and generation patterns, formed one allocation hypothesis at a time, and used the returned metrics to test it.",
-    "feedback_that_changed_my_approach": "Attempt 2 reduced Eskom use but increased oversupply, so I stopped treating renewable utilisation as the only useful signal.",
+    "feedback_that_changed_my_approach": "Attempt 2 reduced grid-supplied energy but increased oversupply, so I stopped treating renewable utilisation as the only useful signal.",
     "what_i_would_test_next": "I would test whether the final allocation remains sensible under more extreme timing shifts and document the trade-off explicitly."
   },
   "agent_assessment": {

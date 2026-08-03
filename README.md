@@ -7,10 +7,10 @@ This repository contains the public side of the first-stage application for AI
 Orchestrators and AI Engineers joining the
 [Energy Group AI](https://engp.co.za) Clarity team.
 
-The application is **Watt the Farm? — The Great Eskom Escape**. You and your agent help
-Jax Mokoena, founder of LekkerLeaf Hydroponics, allocate wind and solar energy across
-four South African farms. The aim is to use more renewable energy, waste less, and
-reduce dependence on Eskom.
+The application is **Much Ado About Megawatts**, a **Watt the Farm?** challenge. You
+and your agent help Jax Mokoena, founder of LekkerLeaf Hydroponics, allocate wind and
+solar energy across four South African farms. The aim is to use more renewable energy,
+waste less, buy less electricity from the grid, and keep costs under control.
 
 This is not an energy-knowledge quiz or unpaid product work. It is a small, fictional
 game designed to show how you frame a problem, establish an evaluation loop, learn
@@ -51,7 +51,8 @@ such as a wind or solar farm.
 In the game, LekkerLeaf buys output from Karoo Kestrel Solar and Coastal Gust Wind.
 You decide what percentage of each generator's energy and financial credit goes to
 each farm. Each PPA must add to 100%. The farms consume energy at different times, so
-one allocation can create oversupply at one farm while another still needs Eskom.
+one allocation can create oversupply at one farm while another still needs electricity
+from the grid.
 
 You are allocating energy and financial credit, not directing individual electrons
 through the grid.

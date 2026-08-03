@@ -31,6 +31,7 @@ FORBIDDEN_TEXT = {
     "admin_token",
     "clarity-people",
     "database_url",
+    "eskom",
     "find_reference_allocation",
     "generate_hidden_scenarios",
     "hidden_mean_efficiency",

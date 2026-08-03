@@ -333,8 +333,8 @@
             "title": "Credited Renewable Mwh",
             "type": "number"
           },
-          "eskom_supplied_mwh": {
-            "title": "Eskom Supplied Mwh",
+          "grid_supplied_mwh": {
+            "title": "Grid Supplied Mwh",
             "type": "number"
           },
           "movement_from_baseline_percentage_points": {
@@ -353,7 +353,7 @@
         "required": [
           "credited_renewable_mwh",
           "oversupply_mwh",
-          "eskom_supplied_mwh",
+          "grid_supplied_mwh",
           "renewable_utilisation_percent",
           "movement_from_baseline_percentage_points",
           "constraints_satisfied"
@@ -947,6 +947,10 @@
             "title": "Founder",
             "type": "string"
           },
+          "series": {
+            "title": "Series",
+            "type": "string"
+          },
           "title": {
             "title": "Title",
             "type": "string"
@@ -954,6 +958,7 @@
         },
         "required": [
           "title",
+          "series",
           "founder",
           "business",
           "brief"
