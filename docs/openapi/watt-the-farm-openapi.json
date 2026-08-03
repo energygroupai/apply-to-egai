@@ -1104,9 +1104,9 @@
     }
   },
   "info": {
-    "description": "Candidate-facing contract for Energy Group AI's Watt the Farm application. Private evaluator and reviewer contracts are intentionally excluded.",
+    "description": "Candidate-facing contract for Energy Group AI's Watt the Farm application. Only the routes and schemas needed to complete an application are included.",
     "title": "Watt the Farm Application API",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -1392,9 +1392,9 @@
         ]
       }
     },
-    "/health": {
+    "/healthz": {
       "get": {
-        "operationId": "health_health_get",
+        "operationId": "health_healthz_get",
         "responses": {
           "200": {
             "content": {
@@ -1403,7 +1403,7 @@
                   "additionalProperties": {
                     "type": "string"
                   },
-                  "title": "Response Health Health Get",
+                  "title": "Response Health Healthz Get",
                   "type": "object"
                 }
               }

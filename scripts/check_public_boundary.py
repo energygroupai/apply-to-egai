@@ -28,7 +28,9 @@ ALLOWED_ROOTS = {
 
 FORBIDDEN_TEXT = {
     "/api/v1/admin",
+    "/api/v1/reviewer",
     "admin_token",
+    "assigned_reviewer",
     "clarity-people",
     "database_url",
     "eskom",
@@ -36,8 +38,13 @@ FORBIDDEN_TEXT = {
     "generate_hidden_scenarios",
     "hidden_mean_efficiency",
     "hidden_worst_efficiency",
+    "outcome_reason",
+    "private_evaluator_result",
     "reference_allocation",
     "reference_score",
+    "reviewerassignmentrequest",
+    "reviewerdecisionrequest",
+    "reviewernoterequest",
     "scenario_secret",
     "score_weights_json",
     "service/app",
@@ -52,7 +59,7 @@ EXPECTED_API_PATHS = {
     "/api/v1/challenges/{challenge_id}",
     "/api/v1/challenges/{challenge_id}/evaluate",
     "/api/v1/challenges/{challenge_id}/submit",
-    "/health",
+    "/healthz",
 }
 
 
