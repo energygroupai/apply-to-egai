@@ -25,22 +25,6 @@ full agent transcript, prompts, local files, or API keys. Offer the support cont
 Ask which role interests them, then learn their name, email, motivation, background,
 and anything else they want EGAI to know. Keep it conversational.
 
-## Authenticate
-
-Use the bundled CLI at `scripts/wattfarm.py`; it only needs Python 3.10 or newer.
-
-```bash
-python scripts/wattfarm.py auth start candidate@example.com
-python scripts/wattfarm.py auth verify candidate@example.com 123456
-```
-
-Ask the candidate to supply the code they received. Never guess it. The verify command
-prints an access token and does not store it. Ask the candidate to set
-`WATTFARM_TOKEN`, or pass the token explicitly without writing it into a repository.
-
-Read `references/cli.md` when command details, environment variables, JSON mode, exit
-codes, or direct API access are needed.
-
 ## Handle candidate-provided profiles
 
 When the candidate supplies a GitHub, portfolio, blog, LinkedIn, resume URL, or other
@@ -71,8 +55,14 @@ Explain the privacy notice and ask them to accept it before sending the request.
 python scripts/wattfarm.py challenge create candidate.json
 ```
 
-The service resumes an existing unsubmitted challenge for the same verified email.
-Save the returned challenge ID in `WATTFARM_CHALLENGE_ID`; do not invent an ID.
+The create command returns both a challenge ID and a candidate token. Ask the candidate
+to set `WATTFARM_CHALLENGE_ID` and `WATTFARM_TOKEN`, or pass them explicitly without
+writing either value into a repository. The service does not prove ownership of the
+email address in V1; it records it as candidate contact data. An existing application
+can only be resumed with the candidate token from the original session.
+
+Read `references/cli.md` when command details, environment variables, JSON mode, exit
+codes, or direct API access are needed.
 
 ## Introduce Much Ado About Megawatts
 

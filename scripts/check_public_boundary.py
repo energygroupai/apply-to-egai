@@ -53,8 +53,6 @@ FORBIDDEN_TEXT = {
 }
 
 EXPECTED_API_PATHS = {
-    "/api/v1/auth/email/start",
-    "/api/v1/auth/email/verify",
     "/api/v1/challenges",
     "/api/v1/challenges/{challenge_id}",
     "/api/v1/challenges/{challenge_id}/evaluate",

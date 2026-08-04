@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Protocol, TextIO
 
 VERSION = "0.1.0"
-DEFAULT_API_URL = "https://apply.engp.co.za"
+DEFAULT_API_URL = "https://apply.clarity.engp.co.za"
 DEFAULT_TIMEOUT = 10.0
 MAX_INPUT_BYTES = 128_000
 PPAS = ("Karoo Kestrel Solar", "Coastal Gust Wind")
@@ -115,14 +115,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    auth = commands.add_parser("auth", help="email authentication")
-    auth_commands = auth.add_subparsers(dest="auth_command", required=True)
-    auth_start = auth_commands.add_parser("start", help="request a verification code")
-    auth_start.add_argument("email")
-    auth_verify = auth_commands.add_parser("verify", help="exchange a code for a token")
-    auth_verify.add_argument("email")
-    auth_verify.add_argument("code")
-
     challenge = commands.add_parser("challenge", help="create or inspect a challenge")
     challenge_commands = challenge.add_subparsers(dest="challenge_command", required=True)
     challenge_create = challenge_commands.add_parser(
@@ -199,19 +191,10 @@ def _route(
     token: str | None,
     challenge_id: str | None,
 ) -> tuple[str, str, dict[str, Any] | None, bool]:
-    if args.command == "auth" and args.auth_command == "start":
-        return "POST", "/api/v1/auth/email/start", {"email": args.email}, False
-    if args.command == "auth" and args.auth_command == "verify":
-        return (
-            "POST",
-            "/api/v1/auth/email/verify",
-            {"email": args.email, "code": args.code},
-            False,
-        )
+    if args.command == "challenge" and args.challenge_command == "create":
+        return "POST", "/api/v1/challenges", _read_json(args.file, stdin), token is not None
     if not token:
         raise CliError("Candidate token required. Set WATTFARM_TOKEN or pass --token.", EXIT_AUTH)
-    if args.command == "challenge" and args.challenge_command == "create":
-        return "POST", "/api/v1/challenges", _read_json(args.file, stdin), True
     if not challenge_id:
         raise CliError(
             "Challenge ID required. Set WATTFARM_CHALLENGE_ID or pass --challenge-id.",
@@ -246,27 +229,23 @@ def _route(
 
 
 def _format_human(args: argparse.Namespace, body: dict[str, Any]) -> str:
-    if args.command == "auth" and args.auth_command == "start":
-        lines = ["Verification code sent."]
-        if body.get("development_verification_code"):
-            lines.append("Local development code: " + str(body["development_verification_code"]))
-        return "\n".join(lines)
-    if args.command == "auth" and args.auth_command == "verify":
-        return (
-            "Verified. This token is not stored by wattfarm:\n"
-            f"export WATTFARM_TOKEN='{body['access_token']}'"
-        )
     if args.command == "challenge" and args.challenge_command in {"create", "get"}:
-        return "\n".join(
-            [
-                str(body["story"]["title"]),
-                f"Challenge: {body['challenge_id']}",
-                f"Score: {body['best_score']} / target {body['completion_threshold']}",
-                (f"Attempts: {body['attempts_used']} used, {body['attempts_remaining']} remaining"),
-                "Set the challenge for later commands:",
-                f"export WATTFARM_CHALLENGE_ID='{body['challenge_id']}'",
-            ]
-        )
+        lines = [
+            str(body["story"]["title"]),
+            f"Challenge: {body['challenge_id']}",
+            f"Score: {body['best_score']} / target {body['completion_threshold']}",
+            (f"Attempts: {body['attempts_used']} used, {body['attempts_remaining']} remaining"),
+            "Set the challenge for later commands:",
+            f"export WATTFARM_CHALLENGE_ID='{body['challenge_id']}'",
+        ]
+        if args.challenge_command == "create" and body.get("access_token"):
+            lines.extend(
+                [
+                    "Set the candidate token for later commands:",
+                    f"export WATTFARM_TOKEN='{body['access_token']}'",
+                ]
+            )
+        return "\n".join(lines)
     if args.command == "evaluate":
         metrics = body["metrics"]
         return "\n".join(
