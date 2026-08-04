@@ -14,8 +14,11 @@ def test_skill_contains_candidate_safety_and_submission_gates() -> None:
         .lower()
     )
 
-    assert "only after they agree" in skill
+    # Consent is asked for once, up front; sharing a link is the answer. The binding
+    # guarantee is that nothing beyond what the candidate handed over is ever read.
+    assert "inspect only urls they provided" in skill
     assert "do not search for other profiles" in skill
+    assert "do not bypass a login or privacy control" in skill
     assert "candidate with no public work" in skill
     assert "power purchase agreement" in skill
     assert "neither choice has a scoring advantage" in skill

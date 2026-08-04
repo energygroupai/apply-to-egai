@@ -44,8 +44,9 @@ Standard output contains results. Diagnostics go to standard error.
 
 ## Direct API route
 
-The committed contract is `docs/openapi/watt-the-farm-openapi.json`. A running service
-also exposes `/openapi.json` and Swagger UI at `/docs`.
+The routes below are the contract. The production service does not serve `/openapi.json`
+or a Swagger UI at `/docs`; both return 404 by design, so do not go looking for them and
+never probe the service to discover a schema.
 
 Candidate routes use:
 
@@ -54,9 +55,14 @@ Authorization: Bearer <candidate-token>
 Content-Type: application/json
 ```
 
-`POST /api/v1/challenges` starts a new candidate session without a bearer token and
-returns the token for later requests. Existing applications cannot be resumed by email
-alone; use the token returned by the original create request.
+`POST /api/v1/challenges` starts a candidate session without a bearer token and returns
+the token for later requests. Keep that token: it is how you resume the same challenge,
+and the CLI does not store it for you.
+
+If the call times out, the server may still have created the challenge. Re-run the same
+request. A repeat for an email that already exists starts a fresh challenge rather than
+resuming the old one, so a candidate is never locked out and may apply more than once.
+Anything already submitted is left untouched.
 
 Do not send candidate code, prompts, transcripts, API keys, or local files. The
 evaluator accepts an allocation JSON object only.
