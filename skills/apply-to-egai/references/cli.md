@@ -7,7 +7,7 @@ not persist credentials.
 
 Environment variables:
 
-- `WATTFARM_API_URL` — service root; defaults to `https://apply.engp.co.za`
+- `WATTFARM_API_URL` — service root; defaults to `https://apply.clarity.engp.co.za`
 - `WATTFARM_TOKEN` — short-lived candidate bearer token
 - `WATTFARM_CHALLENGE_ID` — current challenge ID
 
@@ -21,8 +21,6 @@ never prints the bearer token.
 ## Commands
 
 ```text
-wattfarm auth start EMAIL
-wattfarm auth verify EMAIL CODE
 wattfarm challenge create CANDIDATE.json
 wattfarm challenge get
 wattfarm evaluate ALLOCATION.json
@@ -55,6 +53,10 @@ Candidate routes use:
 Authorization: Bearer <candidate-token>
 Content-Type: application/json
 ```
+
+`POST /api/v1/challenges` starts a new candidate session without a bearer token and
+returns the token for later requests. Existing applications cannot be resumed by email
+alone; use the token returned by the original create request.
 
 Do not send candidate code, prompts, transcripts, API keys, or local files. The
 evaluator accepts an allocation JSON object only.

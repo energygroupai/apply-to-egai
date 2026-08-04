@@ -49,8 +49,6 @@ def test_dry_run_never_exposes_token_or_calls_transport() -> None:
     stderr = io.StringIO()
     code = wattfarm.run(
         [
-            "--token",
-            "super-secret-token",
             "--dry-run",
             "challenge",
             "create",
@@ -74,8 +72,7 @@ def test_dry_run_never_exposes_token_or_calls_transport() -> None:
 
     assert code == 0
     assert transport.calls == []
-    assert "super-secret-token" not in stdout.getvalue()
-    assert '"authenticated": true' in stdout.getvalue()
+    assert '"authenticated": false' in stdout.getvalue()
     assert stderr.getvalue() == ""
 
 
@@ -133,7 +130,7 @@ def test_evaluate_sends_one_bounded_request_and_emits_json(tmp_path: Path) -> No
 def test_missing_auth_and_api_errors_have_stable_exit_codes() -> None:
     stderr = io.StringIO()
     missing = wattfarm.run(
-        ["challenge", "create", "-"],
+        ["challenge", "get"],
         environment={},
         transport=FakeTransport(200, {}),
         stdin=io.StringIO("{}"),
@@ -143,9 +140,25 @@ def test_missing_auth_and_api_errors_have_stable_exit_codes() -> None:
     assert missing == wattfarm.EXIT_AUTH
 
     rejected = wattfarm.run(
-        ["auth", "start", "person@example.com"],
+        ["challenge", "create", "-"],
         environment={},
         transport=FakeTransport(429, {"detail": "slow down"}),
+        stdin=io.StringIO(
+            json.dumps(
+                {
+                    "candidate": {
+                        "email": "candidate@example.com",
+                        "name": "Candidate Example",
+                        "role": "AI Engineer",
+                        "motivation": "I want to build useful agent systems for energy.",
+                        "background": "I work with Python services and operational systems.",
+                        "profile_urls": [],
+                        "profile_inspection_consent": False,
+                    },
+                    "privacy_notice_accepted": True,
+                }
+            )
+        ),
         stdout=io.StringIO(),
         stderr=io.StringIO(),
     )

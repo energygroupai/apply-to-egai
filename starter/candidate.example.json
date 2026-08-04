@@ -1,5 +1,6 @@
 {
   "candidate": {
+    "email": "you@example.com",
     "name": "Your Name",
     "role": "AI Orchestrator",
     "motivation": "Tell us what draws you to EGAI, Clarity, or the problem space.",
