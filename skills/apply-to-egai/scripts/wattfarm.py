@@ -16,7 +16,9 @@ from typing import Any, Protocol, TextIO
 
 VERSION = "0.1.0"
 DEFAULT_API_URL = "https://apply.clarity.engp.co.za"
-DEFAULT_TIMEOUT = 10.0
+# Challenge creation calibrates a fresh scenario and may wake a scaled-to-zero
+# container, so a short timeout can abandon a request the server still completes.
+DEFAULT_TIMEOUT = 60.0
 MAX_INPUT_BYTES = 128_000
 PPAS = ("Karoo Kestrel Solar", "Coastal Gust Wind")
 FARMS = ("Jozi Jungle", "Paarl Produce", "Karoo Cultures", "Bay Leaf")
@@ -118,7 +120,7 @@ def build_parser() -> argparse.ArgumentParser:
     challenge = commands.add_parser("challenge", help="create or inspect a challenge")
     challenge_commands = challenge.add_subparsers(dest="challenge_command", required=True)
     challenge_create = challenge_commands.add_parser(
-        "create", help="create or resume from candidate JSON"
+        "create", help="start a challenge from candidate JSON and return a token"
     )
     challenge_create.add_argument("file")
     challenge_commands.add_parser("get", help="fetch the visible challenge")
