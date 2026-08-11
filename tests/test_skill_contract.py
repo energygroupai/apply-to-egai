@@ -22,7 +22,13 @@ def test_skill_contains_candidate_safety_and_submission_gates() -> None:
     assert "candidate with no public work" in skill
     assert "power purchase agreement" in skill
     assert "neither choice has a scoring advantage" in skill
-    assert "do not call the submit endpoint until the candidate says yes" in skill
+    assert "starting the application is the candidate's opt-in to evaluation" in skill
+    assert "do not preview, read out, or negotiate the assessment prose" in skill
+    assert "call the submit endpoint once they say they are ready" in skill
+    assert "share `references/challenge-brief.md` with the candidate" in skill
+    assert "raiders of the lost archive" in skill
+    assert "never trim, rewrite, or clean up" in skill
+    assert "do not silently produce the tool" in skill
     assert "real attempt numbers" in skill
     assert "protected" in profile
     assert "follower counts" in profile

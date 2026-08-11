@@ -64,5 +64,13 @@ request. A repeat for an email that already exists starts a fresh challenge rath
 resuming the old one, so a candidate is never locked out and may apply more than once.
 Anything already submitted is left untouched.
 
-Do not send candidate code, prompts, transcripts, API keys, or local files. The
-evaluator accepts an allocation JSON object only.
+`GET /api/v1/challenges/{challenge_id}/weather-snapshot` returns the exact vendored
+weather window the evaluator scores against, with its published SHA-256 checksum. It
+is the documented fallback when the public archive is unreachable or has revised the
+window; fetching from the archive directly is the intended path.
+
+The evaluator accepts an allocation JSON object only. The single exception to the
+no-code rule is the submission payload's `tool` object: the candidate's
+reconstruction-tool source, inline, as a map of relative path to UTF-8 text (at most
+20 files, 96 KB total). It is stored for review and never executed. Do not send
+prompts, transcripts, API keys, or any other local files.
