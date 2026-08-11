@@ -56,6 +56,7 @@ EXPECTED_API_PATHS = {
     "/api/v1/challenges",
     "/api/v1/challenges/{challenge_id}",
     "/api/v1/challenges/{challenge_id}/evaluate",
+    "/api/v1/challenges/{challenge_id}/weather-snapshot",
     "/api/v1/challenges/{challenge_id}/submit",
     "/healthz",
 }

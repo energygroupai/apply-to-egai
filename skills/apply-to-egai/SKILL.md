@@ -126,14 +126,17 @@ request may still have succeeded — re-run the same command rather than assumin
 A candidate may also apply more than once; a repeat simply starts a fresh challenge and
 leaves any previously submitted application untouched.
 
-## Introduce Much Ado About Megawatts
+## Introduce Raiders of the Lost Archive
 
 Introduce Jax Mokoena, founder of LekkerLeaf Hydroponics: industrial agripreneur,
 amateur ceramicist, single-origin rooibos enthusiast, and sworn enemy of avoidable
-electricity costs. Explain that **Much Ado About Megawatts** is this instalment of the
-**Watt the Farm?** challenge series.
+electricity costs. Explain that **Raiders of the Lost Archive** is this instalment of
+the **Watt the Farm?** challenge series: Jax has signed two new PPAs, but the
+generators' data feeds are not live yet — all he has is the sites' coordinates and the
+farms' metered demand. The candidate reconstructs each site's expected generation from
+the public weather archive, then allocates.
 
-Before asking for an allocation, explain:
+Before asking for anything, explain:
 
 > A **Power Purchase Agreement**, or **PPA**, is a contract to buy electricity from a
 > generator such as a wind or solar farm.
@@ -147,8 +150,23 @@ Before asking for an allocation, explain:
 > because the farms consume electricity at different times. You are allocating energy
 > and financial credit, not directing individual electrons through the grid.
 
-Point out the visible week, baseline allocation, score, completion threshold, 15-attempt
-limit, and every explicit constraint.
+Make the build explicit before it starts: the challenge withholds generation curves,
+so part of the application is a small tool — fetch the published weather window for
+both sites, apply the published conversion contract, produce generation curves, and
+use them to reason about allocations. The tool's source is submitted with the
+application and reviewed as evidence; say so before the candidate writes a line.
+
+Then share `references/challenge-brief.md` with the candidate — verbatim or as a
+faithful walkthrough — before their first attempt, and offer to answer questions about
+it. It is the complete candidate-visible contract: the farms and their load characters,
+the PPAs, the visible week of hourly data, the allocation rules and 5% increments, the
+attempt budget, every explicit constraint, and exactly what an evaluation returns
+(including the farm report). A candidate should never be surprised by a rule or a
+feedback field the brief already documents.
+
+Point the candidate at the committed API contract (`docs/openapi/watt-the-farm-openapi.json`
+and `references/cli.md`) rather than discovering shapes by trial requests — schema
+probing wastes the candidate's time and reflects in nobody's favour.
 
 ## Offer two equal routes
 
@@ -183,13 +201,21 @@ environment. Do not add a framework unless it helps their chosen loop.
 
 The candidate leads the problem-solving loop:
 
-1. Inspect the scenario and baseline.
-2. State a hypothesis.
-3. Prepare one allocation.
-4. Evaluate it.
-5. Interpret the returned evidence.
-6. Decide what to change.
-7. Repeat and verify.
+1. Build the reconstruction tool: fetch the weather window, apply the published
+   conversion, produce generation curves.
+2. Inspect demand against reconstructed generation, and the baseline.
+3. State a hypothesis.
+4. Prepare one allocation.
+5. Evaluate it.
+6. Interpret the returned evidence.
+7. Decide what to change.
+8. Repeat and verify.
+
+Help the candidate build — explain, debug, pair, or write code when they direct it —
+but do not silently produce the tool for them. Either division of labour is
+legitimate; what matters is that your assessment records who drove, citing real
+moments. The tool is submitted exactly as it stands: never trim, rewrite, or clean up
+the candidate's code at submission time.
 
 Evaluate a file with:
 
@@ -235,25 +261,29 @@ The combined answer must be 100–1,200 characters.
 
 Then read `references/assessment.md` and write your structured assessment. Cite real
 attempt numbers for every observed claim. Use `strong_evidence`, `mixed_evidence`, or
-`not_observed`, never numeric ratings. Describe limitations honestly; this conversation
+`not_observed`, never numeric ratings. Assess the tool on the `code_quality` and
+`data_handling` dimensions from its actual source, and record the division of labour
+between candidate and agent honestly. Describe limitations candidly; this conversation
 does not prove all job capabilities.
 
 Profile observations are separate supporting evidence. Do not turn repository
 keywords, profile popularity, or inaccessible work into a hiring recommendation.
 
-## Submit only with approval
+## Submit with an overview
 
-Show the candidate a concise summary of:
+Starting the application is the candidate's opt-in to evaluation; submission does not
+need an itemised approval of its contents. When a passing attempt exists and the
+reflection is recorded, give the candidate a one-paragraph overview of what a
+submission contains — their selected final passing attempt, their reflection, the
+tool's source files exactly as they stand, your evidence-based assessment, and any
+public-profile observations — then ask if they are ready to submit.
 
-- their selected final passing attempt;
-- their reflection;
-- the major strengths, missed opportunities, and limitations you will submit; and
-- any public-profile observations.
+Do not preview, read out, or negotiate the assessment prose: it is your observation of
+the session, not a document the candidate edits. Their reflection is theirs and stays
+in their words; your assessment is yours.
 
-Ask clearly: “Would you like me to submit this application now?”
-
-Do not call the submit endpoint until the candidate says yes. Set
-`candidate_approved_submission` to `true` only after that answer.
+Call the submit endpoint once they say they are ready, and set
+`candidate_approved_submission` to `true` at that point.
 
 ```bash
 python scripts/wattfarm.py submit submission.json --yes

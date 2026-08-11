@@ -15,6 +15,10 @@ Supported dimensions:
 - `verification`
 - `recovery_from_mistakes`
 - `awareness_of_limitations`
+- `code_quality` — the submitted tool's structure, error handling, and readability,
+  judged from its actual source; would a colleague extend it?
+- `data_handling` — weather to generation to demand alignment: units, timezones,
+  missing values, and whether the reconstruction matches the published contract
 
 Use:
 
@@ -35,6 +39,14 @@ none. Never cite an invalid request as a scored attempt.
     "approach": "I inspected hourly load and generation patterns, formed one allocation hypothesis at a time, and used the returned metrics to test it.",
     "feedback_that_changed_my_approach": "Attempt 2 reduced grid-supplied energy but increased oversupply, so I stopped treating renewable utilisation as the only useful signal.",
     "what_i_would_test_next": "I would test whether the final allocation remains sensible under more extreme timing shifts and document the trade-off explicitly."
+  },
+  "tool": {
+    "language": "python",
+    "entry_command": "python fetch_and_allocate.py",
+    "files": {
+      "fetch_and_allocate.py": "…the candidate's source, exactly as it stands…",
+      "README.md": "…how to run it…"
+    }
   },
   "agent_assessment": {
     "approach_summary": "The candidate established a measurable loop, made bounded changes, and compared each result with the prior attempt.",

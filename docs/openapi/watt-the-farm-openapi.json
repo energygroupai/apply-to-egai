@@ -169,13 +169,17 @@
           },
           "reflection": {
             "$ref": "#/components/schemas/Reflection"
+          },
+          "tool": {
+            "$ref": "#/components/schemas/SubmittedTool"
           }
         },
         "required": [
           "candidate_approved_submission",
           "final_attempt_number",
           "reflection",
-          "agent_assessment"
+          "agent_assessment",
+          "tool"
         ],
         "title": "ApplicationSubmitRequest",
         "type": "object"
@@ -720,7 +724,9 @@
               "iteration",
               "verification",
               "recovery_from_mistakes",
-              "awareness_of_limitations"
+              "awareness_of_limitations",
+              "code_quality",
+              "data_handling"
             ],
             "title": "Dimension",
             "type": "string"
@@ -798,6 +804,64 @@
           "description"
         ],
         "title": "PpaInfo",
+        "type": "object"
+      },
+      "PpaSite": {
+        "additionalProperties": false,
+        "properties": {
+          "capacity_mw": {
+            "title": "Capacity Mw",
+            "type": "number"
+          },
+          "conversion": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "title": "Conversion",
+            "type": "object"
+          },
+          "kind": {
+            "enum": [
+              "solar",
+              "wind"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "latitude": {
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "title": "Longitude",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "weather_variable": {
+            "title": "Weather Variable",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "latitude",
+          "longitude",
+          "capacity_mw",
+          "weather_variable",
+          "conversion"
+        ],
+        "title": "PpaSite",
         "type": "object"
       },
       "ProfileObservation": {
@@ -934,13 +998,6 @@
       "ScenarioHour": {
         "additionalProperties": false,
         "properties": {
-          "generation_mwh": {
-            "additionalProperties": {
-              "type": "number"
-            },
-            "title": "Generation Mwh",
-            "type": "object"
-          },
           "hour": {
             "title": "Hour",
             "type": "integer"
@@ -960,8 +1017,7 @@
         "required": [
           "hour",
           "timestamp",
-          "load_mwh",
-          "generation_mwh"
+          "load_mwh"
         ],
         "title": "ScenarioHour",
         "type": "object"
@@ -1040,6 +1096,40 @@
         "title": "SubmissionResponse",
         "type": "object"
       },
+      "SubmittedTool": {
+        "additionalProperties": false,
+        "description": "The candidate's build, inline. Reviewed as evidence, never executed.",
+        "properties": {
+          "entry_command": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Entry Command",
+            "type": "string"
+          },
+          "files": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "maxProperties": 20,
+            "minProperties": 1,
+            "title": "Files",
+            "type": "object"
+          },
+          "language": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "entry_command",
+          "files"
+        ],
+        "title": "SubmittedTool",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -1108,6 +1198,13 @@
             "title": "Ppas",
             "type": "array"
           },
+          "sites": {
+            "items": {
+              "$ref": "#/components/schemas/PpaSite"
+            },
+            "title": "Sites",
+            "type": "array"
+          },
           "timezone": {
             "title": "Timezone",
             "type": "string"
@@ -1116,6 +1213,9 @@
             "const": "MWh",
             "title": "Unit",
             "type": "string"
+          },
+          "weather_reference": {
+            "$ref": "#/components/schemas/WeatherReference"
           }
         },
         "required": [
@@ -1124,9 +1224,157 @@
           "unit",
           "farms",
           "ppas",
+          "sites",
+          "weather_reference",
           "hours"
         ],
         "title": "VisibleScenario",
+        "type": "object"
+      },
+      "WeatherReference": {
+        "additionalProperties": false,
+        "properties": {
+          "end_date": {
+            "title": "End Date",
+            "type": "string"
+          },
+          "fallback_route": {
+            "title": "Fallback Route",
+            "type": "string"
+          },
+          "hourly_variables": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Hourly Variables",
+            "type": "array"
+          },
+          "snapshot_sha256": {
+            "title": "Snapshot Sha256",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "start_date": {
+            "title": "Start Date",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "start_date",
+          "end_date",
+          "timezone",
+          "hourly_variables",
+          "snapshot_sha256",
+          "fallback_route"
+        ],
+        "title": "WeatherReference",
+        "type": "object"
+      },
+      "WeatherSnapshotResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "title": "Captured At",
+            "type": "string"
+          },
+          "end_date": {
+            "title": "End Date",
+            "type": "string"
+          },
+          "sites": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WeatherSnapshotSite"
+            },
+            "title": "Sites",
+            "type": "object"
+          },
+          "snapshot_sha256": {
+            "title": "Snapshot Sha256",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "start_date": {
+            "title": "Start Date",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "start_date",
+          "end_date",
+          "timezone",
+          "captured_at",
+          "snapshot_sha256",
+          "sites"
+        ],
+        "title": "WeatherSnapshotResponse",
+        "type": "object"
+      },
+      "WeatherSnapshotSite": {
+        "additionalProperties": false,
+        "properties": {
+          "hourly": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "title": "Hourly",
+            "type": "object"
+          },
+          "latitude": {
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "title": "Longitude",
+            "type": "number"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "query",
+          "hourly"
+        ],
+        "title": "WeatherSnapshotSite",
         "type": "object"
       }
     },
@@ -1341,6 +1589,54 @@
         "summary": "Submit Application",
         "tags": [
           "application"
+        ]
+      }
+    },
+    "/api/v1/challenges/{challenge_id}/weather-snapshot": {
+      "get": {
+        "description": "The exact vendored weather window the evaluator scores against.\n\nDocumented fallback for when the public archive is unreachable or has\nrevised the window; fetching from the archive directly is the intended\npath and this response carries the published checksum for verification.",
+        "operationId": "get_weather_snapshot_api_v1_challenges__challenge_id__weather_snapshot_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "challenge_id",
+            "required": true,
+            "schema": {
+              "title": "Challenge Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeatherSnapshotResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Weather Snapshot",
+        "tags": [
+          "challenge"
         ]
       }
     },
