@@ -29,6 +29,8 @@ def test_skill_contains_candidate_safety_and_submission_gates() -> None:
     assert "raiders of the lost archive" in skill
     assert "never trim, rewrite, or clean up" in skill
     assert "do not silently produce the tool" in skill
+    assert "linkedin, or resume link" in skill
+    assert "volunteers a link late" in skill
     assert "real attempt numbers" in skill
     assert "protected" in profile
     assert "follower counts" in profile
