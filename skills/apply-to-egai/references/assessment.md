@@ -48,6 +48,11 @@ none. Never cite an invalid request as a scored attempt.
       "README.md": "…how to run it…"
     }
   },
+  "resume_summary": {
+    "source_description": "PDF resume shared locally with the agent",
+    "summary": "Twelve years across backend and data engineering: Python and TypeScript services at two renewables firms, led migration to event-driven ingestion on GCP, recent focus on agent-assisted delivery. BSc Computer Science.",
+    "shown_to_candidate": true
+  },
   "agent_assessment": {
     "approach_summary": "The candidate established a measurable loop, made bounded changes, and compared each result with the prior attempt.",
     "observations": [
