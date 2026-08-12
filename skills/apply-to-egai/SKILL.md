@@ -37,9 +37,10 @@ Then ask two or three things at most and let the rest follow naturally. Over the
 conversation you need their name, email, role interest, motivation, and background, but
 collecting them is a conversation, not a form to serve all at once.
 
-Ask whether they would like to share a GitHub, portfolio, blog, or LinkedIn link. Frame
-it as useful background that makes the conversation more specific — not as a hurdle. It
-is genuinely optional, and a candidate with no public work is at no disadvantage.
+Ask whether they would like to share a GitHub, portfolio, blog, LinkedIn, or resume
+link. Frame it as useful background that makes the conversation more specific — not as
+a hurdle. It is genuinely optional, asked once, and a candidate with no public work or
+resume link is at no disadvantage.
 
 Save the mechanics of the game — attempt budget, thresholds, constraints — for the
 introduction below. Do not preview them while still getting to know the candidate.
@@ -258,6 +259,14 @@ Ask the candidate:
 3. What would you test next with more time?
 
 The combined answer must be 100–1,200 characters.
+
+If the candidate volunteers a link late — a resume or LinkedIn after the game, say —
+add it to `profile_urls` in `candidate.json` (at most six URLs in total) and re-run
+`challenge create` with the same email and session token: the service updates the
+candidate record in place and the submission snapshot carries the link. The usual
+profile rules apply: a provided link is consent to read what it makes public, and a
+login wall is never bypassed. LinkedIn usually has one; if you cannot read the page,
+record the URL for the team without writing observations about it.
 
 Then read `references/assessment.md` and write your structured assessment. Cite real
 attempt numbers for every observed claim. Use `strong_evidence`, `mixed_evidence`, or
